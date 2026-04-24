@@ -1,0 +1,92 @@
+:root {
+    --main: #7f56b3;
+    --bg: #fdfaff;
+    --white: #ffffff;
+}
+
+body { font-family: sans-serif; margin: 0; background: var(--bg); }
+
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 5%; background: var(--white); border-bottom: 2px solid #efe5ff;
+    position: sticky; top: 0; z-index: 100;
+}
+.logo { font-size: 26px; font-weight: bold; color: var(--main); cursor: pointer; }
+.poisk input { padding: 8px; border-radius: 20px; border: 1px solid #ddd; outline: none; }
+.big-nav-btn { background: none; border: 1px solid var(--main); color: var(--main); padding: 8px; border-radius: 8px; cursor: pointer; font-size: 14px; margin-left: 5px; }
+.cart-btn { background: var(--main); color: white; }
+
+/* Сетка товаров: 3 в ряд */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    flex: 1;
+}
+
+.card { background: white; padding: 15px; border-radius: 12px; text-align: center; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.card img { width: 100%; height: 160px; object-fit: contain; }
+.card h4 { font-size: 14px; margin: 10px 0; height: 35px; overflow: hidden; }
+
+/* Цены */
+.old-price { text-decoration: line-through; color: gray; font-size: 12px; }
+.price { color: var(--main); font-weight: bold; font-size: 16px; }
+.price-sale { color: #ff0000 !important; font-weight: bold; font-size: 16px; }
+
+.buy-btn { width: 100%; background: var(--main); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+.rev-link { display: block; margin-top: 5px; color: gray; font-size: 12px; cursor: pointer; text-decoration: underline; background: none; border: none; width: 100%; }
+
+/* Категории */
+.sidebar { width: 250px; padding: 20px; }
+.sidebar h3 { font-size: 22px; margin-bottom: 15px; }
+.cat-list button {
+    display: block; width: 100%; text-align: left;
+    padding: 10px; background: none; border: none;
+    font-size: 18px;
+    cursor: pointer; border-radius: 5px;
+}
+.cat-list button:hover { background: #f3ebff; }
+
+/* Красная категория АКЦИИ */
+.sale-link { color: #ff0000 !important; font-weight: bold !important; }
+.sale-link i { color: #ff0000; }
+
+.sub-cats { display: none; padding-left: 20px; }
+.sub-cats.active { display: block; }
+.sub-cats button { font-size: 16px; color: #555; }
+
+/* Управление страницами */
+.main-container { display: flex; padding: 20px 5%; gap: 30px; }
+.page { display: none; width: 100%; }
+.page.active { display: block !important; }
+
+/* Корзина и форма сбоку */
+.cart-layout { display: flex; gap: 30px; align-items: flex-start; }
+.cart-items-box { flex: 2; }
+.order-form-box {
+    flex: 1; background: white; padding: 20px;
+    border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky; top: 100px;
+}
+.order-form-box input { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; }
+.cart-item { display: flex; align-items: center; gap: 15px; background: white; padding: 10px; margin-bottom: 10px; border-radius: 10px; }
+.cart-item img { width: 60px; height: 60px; object-fit: contain; }
+.del-btn { background: none; border: none; color: red; font-size: 24px; cursor: pointer; }
+
+/* Значки и Кнопки */
+.badge { position: absolute; top: 10px; left: 10px; background: red; color: white; padding: 3px 8px; border-radius: 5px; font-size: 11px; }
+.fav-card-btn { position: absolute; top: 10px; right: 10px; border: none; background: none; font-size: 20px; color: #ddd; cursor: pointer; }
+.fav-card-btn.active { color: red; }
+.whatsapp-btn { position: fixed; bottom: 25px; right: 25px; background: #25d366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; text-decoration: none; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+/* Модальное окно */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; }
+.modal-content { background: white; width: 320px; margin: 10% auto; padding: 25px; border-radius: 15px; position: relative; }
+.close { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 24px; }
+
+/* Адаптив для мобильных (переходит в 2 колонки) */
+@media (max-width: 900px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .cart-layout { flex-direction: column; }
+    .sidebar { display: none; }
+}
